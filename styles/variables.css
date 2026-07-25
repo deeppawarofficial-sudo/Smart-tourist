@@ -1,41 +1,206 @@
-/* Enhanced CSS variables with glassmorphism and modern effects */
+/* Enhanced CSS variables with multiple tourist-friendly themes */
 :root {
-  --color-brand: #1b9aaa;
-  --color-on-brand: #ffffff;
-  --color-surface: #ffffff;
-  --color-text: #0b132b;
-  --color-muted: #6b7280;
-
+  /* Theme 1: Minimalistic Light Theme (Default) */
+  --color-primary: #3B82F6;
+  --color-primary-light: #60A5FA;
+  --color-primary-dark: #2563EB;
+  --color-secondary: #10B981;
+  --color-secondary-light: #34D399;
+  --color-secondary-dark: #059669;
+  
+  /* Neutral palette - Clean & Light */
+  --color-background: #FFFFFF;
+  --color-surface: #F8FAFC;
+  --color-surface-light: #F1F5F9;
+  --color-surface-dark: #E2E8F0;
+  
+  /* Text colors - High Contrast on Light */
+  --color-text: #1E293B;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748B;
+  --color-text-disabled: #94A3B8;
+  
+  /* Accent colors - Soft & Welcoming */
+  --color-accent-blue: #0EA5E9;
+  --color-accent-green: #10B981;
+  --color-accent-orange: #F59E0B;
+  --color-accent-yellow: #EAB308;
+  --color-accent-pink: #EC4899;
+  
+  /* Interactive states */
+  --color-hover: rgba(59, 130, 246, 0.1);
+  --color-active: rgba(59, 130, 246, 0.2);
+  --color-focus: rgba(14, 165, 233, 0.3);
+  
+  /* Glassmorphism - Subtle on Light */
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(59, 130, 246, 0.1);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  
+  /* Enhanced glassmorphism variants */
+  --glass-strong: rgba(248, 250, 252, 0.9);
+  --glass-strong-border: rgba(59, 130, 246, 0.15);
+  --glass-strong-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  
+  --glass-elevated: rgba(255, 255, 255, 0.95);
+  --glass-elevated-border: rgba(59, 130, 246, 0.2);
+  --glass-elevated-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  
+  /* Dynamic gradient variables - Soft & Welcoming */
+  --gradient-primary: linear-gradient(135deg, #3B82F6 0%, #10B981 50%, #0EA5E9 100%);
+  --gradient-secondary: linear-gradient(135deg, #10B981 0%, #0EA5E9 50%, #F59E0B 100%);
+  --gradient-accent: linear-gradient(135deg, #F59E0B 0%, #EAB308 50%, #10B981 100%);
+  --gradient-surface: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 50%, #E2E8F0 100%);
+  
+  /* Neon glow effects - Soft & Welcoming */
+  --neon-blue: #0EA5E9;
+  --neon-green: #10B981;
+  --neon-orange: #F59E0B;
+  --neon-yellow: #EAB308;
+  --neon-pink: #EC4899;
+  
+  /* Spacing system - 8px grid */
+  --spacing-xs: 0.25rem;   /* 4px */
+  --spacing-sm: 0.5rem;    /* 8px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2rem;      /* 32px */
+  --spacing-2xl: 3rem;     /* 48px */
+  
+  /* Border radius - Modern & Friendly */
+  --radius-sm: 0.5rem;     /* 8px */
+  --radius-md: 0.75rem;    /* 12px */
+  --radius-lg: 1rem;       /* 16px */
+  --radius-xl: 1.5rem;     /* 24px */
+  --radius-2xl: 2rem;      /* 32px */
+  
+  /* Shadows - Soft & Welcoming */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.12);
+  --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.15);
+  
+  /* Focus ring */
   --ring-offset: 3px;
-
-  /* Glassmorphism and modern surfaces */
-  --glass-bg: rgba(255, 255, 255, 0.08);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-  
-  /* Dynamic gradient variables */
-  --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-  
-  /* Neon glow effects */
-  --neon-blue: #00f5ff;
-  --neon-purple: #bf5af2;
-  --neon-pink: #ff006e;
-  --neon-green: #39ff14;
+  --ring-color: var(--color-accent-blue);
 }
 
-.dark {
-  --color-brand: #14b8a6;
-  --color-on-brand: #081018;
-  --color-surface: #0b132b;
-  --color-text: #e5e7eb;
-  --color-muted: #94a3b8;
+/* Theme 2: Vibrant Travel Theme */
+[data-theme="travel"] {
+  /* Primary colors - Earthy & Warm */
+  --color-primary: #D97706;
+  --color-primary-light: #F59E0B;
+  --color-primary-dark: #B45309;
+  --color-secondary: #059669;
+  --color-secondary-light: #10B981;
+  --color-secondary-dark: #047857;
+  
+  /* Neutral palette - Warm & Earthy */
+  --color-background: #FEF3C7;
+  --color-surface: #FDE68A;
+  --color-surface-light: #FCD34D;
+  --color-surface-dark: #F59E0B;
+  
+  /* Text colors - Rich & Warm */
+  --color-text: #451A03;
+  --color-text-secondary: #92400E;
+  --color-text-muted: #B45309;
+  --color-text-disabled: #D97706;
+  
+  /* Accent colors - Vibrant & Travel-Inspired */
+  --color-accent-blue: #0EA5E9;
+  --color-accent-green: #10B981;
+  --color-accent-orange: #F59E0B;
+  --color-accent-yellow: #EAB308;
+  --color-accent-pink: #EC4899;
+  
+  /* Interactive states */
+  --color-hover: rgba(217, 119, 6, 0.1);
+  --color-active: rgba(217, 119, 6, 0.2);
+  --color-focus: rgba(14, 165, 233, 0.3);
+  
+  /* Glassmorphism - Warm & Welcoming */
+  --glass-bg: rgba(254, 243, 199, 0.8);
+  --glass-border: rgba(217, 119, 6, 0.2);
+  --glass-shadow: 0 8px 32px rgba(217, 119, 6, 0.15);
+  
+  /* Enhanced glassmorphism variants */
+  --glass-strong: rgba(253, 230, 138, 0.9);
+  --glass-strong-border: rgba(217, 119, 6, 0.25);
+  --glass-strong-shadow: 0 12px 40px rgba(217, 119, 6, 0.2);
+  
+  --glass-elevated: rgba(254, 243, 199, 0.95);
+  --glass-elevated-border: rgba(217, 119, 6, 0.3);
+  --glass-elevated-shadow: 0 20px 60px rgba(217, 119, 6, 0.25);
+  
+  /* Dynamic gradient variables - Warm & Earthy */
+  --gradient-primary: linear-gradient(135deg, #D97706 0%, #059669 50%, #0EA5E9 100%);
+  --gradient-secondary: linear-gradient(135deg, #059669 0%, #0EA5E9 50%, #F59E0B 100%);
+  --gradient-accent: linear-gradient(135deg, #F59E0B 0%, #EAB308 50%, #10B981 100%);
+  --gradient-surface: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 50%, #FCD34D 100%);
+}
 
-  --glass-bg: rgba(15, 23, 42, 0.6);
-  --glass-border: rgba(148, 163, 184, 0.1);
+/* Theme 3: Futuristic Theme (Original) */
+[data-theme="futuristic"] {
+  /* Core brand colors - Futuristic Electric Theme */
+  --color-primary: #0EA5E9;
+  --color-primary-light: #38BDF8;
+  --color-primary-dark: #0369A1;
+  --color-secondary: #8B5CF6;
+  --color-secondary-light: #A855F7;
+  --color-secondary-dark: #7C3AED;
+  
+  /* Neutral palette - Deep Space Theme */
+  --color-background: #0A0A0F;
+  --color-surface: #111827;
+  --color-surface-light: #1F2937;
+  --color-surface-dark: #000000;
+  
+  /* Text colors - High Contrast */
+  --color-text: #FFFFFF;
+  --color-text-secondary: #E5E7EB;
+  --color-text-muted: #9CA3AF;
+  --color-text-disabled: #6B7280;
+  
+  /* Accent colors - Neon Electric */
+  --color-accent-blue: #00F5FF;
+  --color-accent-purple: #A855F7;
+  --color-accent-pink: #EC4899;
+  --color-accent-green: #10B981;
+  --color-accent-orange: #F59E0B;
+  
+  /* Interactive states */
+  --color-hover: rgba(14, 165, 233, 0.1);
+  --color-active: rgba(14, 165, 233, 0.2);
+  --color-focus: rgba(0, 245, 255, 0.3);
+  
+  /* Glassmorphism enhanced */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.08);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  
+  /* Enhanced glassmorphism variants */
+  --glass-strong: rgba(17, 24, 39, 0.8);
+  --glass-strong-border: rgba(255, 255, 255, 0.12);
+  --glass-strong-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  
+  --glass-elevated: rgba(31, 41, 55, 0.9);
+  --glass-elevated-border: rgba(255, 255, 255, 0.15);
+  --glass-elevated-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  
+  /* Dynamic gradient variables - Electric Flow */
+  --gradient-primary: linear-gradient(135deg, #0EA5E9 0%, #8B5CF6 50%, #A855F7 100%);
+  --gradient-secondary: linear-gradient(135deg, #00F5FF 0%, #A855F7 50%, #EC4899 100%);
+  --gradient-accent: linear-gradient(135deg, #10B981 0%, #0EA5E9 50%, #8B5CF6 100%);
+  --gradient-surface: linear-gradient(135deg, #111827 0%, #1F2937 50%, #374151 100%);
+  
+  /* Neon glow effects - Enhanced */
+  --neon-blue: #00F5FF;
+  --neon-purple: #A855F7;
+  --neon-pink: #EC4899;
+  --neon-green: #10B981;
+  --neon-orange: #F59E0B;
 }
 
 

@@ -64,21 +64,22 @@ export default function FloatingParticles() {
           particle.life = 0
         }
 
-        // Draw particle with glow effect
+        // Draw particle with glow effect - Enhanced theme-appropriate colors
         const alpha = 1 - (particle.life / particle.maxLife)
         const size = 2 + Math.sin(particle.life * 0.1) * 1
 
         ctx.beginPath()
         ctx.arc(particle.x, particle.y, size, 0, Math.PI * 2)
         
-        // Create gradient for glow effect
+        // Create gradient for glow effect - Theme-appropriate colors
         const gradient = ctx.createRadialGradient(
           particle.x, particle.y, 0,
           particle.x, particle.y, size * 3
         )
-        gradient.addColorStop(0, `rgba(0, 245, 255, ${alpha * 0.8})`)
-        gradient.addColorStop(0.5, `rgba(191, 90, 242, ${alpha * 0.4})`)
-        gradient.addColorStop(1, `rgba(0, 245, 255, 0)`)
+        gradient.addColorStop(0, `rgba(59, 130, 246, ${alpha * 0.9})`) // Blue
+        gradient.addColorStop(0.3, `rgba(16, 185, 129, ${alpha * 0.6})`) // Green
+        gradient.addColorStop(0.6, `rgba(59, 130, 246, ${alpha * 0.4})`) // Blue
+        gradient.addColorStop(1, `rgba(59, 130, 246, 0)`) // Transparent
         
         ctx.fillStyle = gradient
         ctx.fill()
@@ -93,12 +94,12 @@ export default function FloatingParticles() {
           )
           
           if (distance < 120) {
-            const alpha = (120 - distance) / 120 * 0.1
+            const alpha = (120 - distance) / 120 * 0.15 // Enhanced connection visibility
             ctx.beginPath()
             ctx.moveTo(particle1.x, particle1.y)
             ctx.lineTo(particle2.x, particle2.y)
-            ctx.strokeStyle = `rgba(0, 245, 255, ${alpha})`
-            ctx.lineWidth = 1
+            ctx.strokeStyle = `rgba(59, 130, 246, ${alpha})` // Blue connections
+            ctx.lineWidth = 1.5 // Slightly thicker lines
             ctx.stroke()
           }
         })

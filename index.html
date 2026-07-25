@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multilingual AI Assistant</title>
+  <style>
+    #ai-assistant-container { position: fixed; top: 0; left: 0; height: 100vh; width: 380px; max-width: 90vw; z-index: 999999; display: flex; flex-direction: column; box-shadow: 0 0 12px rgba(0,0,0,0.15); background: #0b1020; color: #e6e9f5; border-right: 1px solid rgba(255,255,255,0.08); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+    #ai-assistant-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: linear-gradient(90deg, #121a36 0%, #0b1020 100%); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    #ai-assistant-title { font-weight: 600; font-size: 14px; letter-spacing: 0.2px; }
+    #ai-assistant-lang { background: #0f1630; color: #e6e9f5; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 6px 8px; font-size: 12px; }
+    #ai-assistant-history { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .ai-msg, .user-msg { border: 1px solid rgba(255,255,255,0.08); padding: 10px 12px; border-radius: 10px; white-space: pre-wrap; line-height: 1.4; font-size: 13px; }
+    .ai-msg { background: rgba(99, 102, 241, 0.08); border-left: 3px solid #6366f1; }
+    .user-msg { background: rgba(15, 22, 48, 0.9); border-left: 3px solid #22d3ee; }
+    #ai-assistant-input { padding: 10px 12px; border-top: 1px solid rgba(255,255,255,0.08); background: #0b1020; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    #ai-assistant-text { width: 100%; min-height: 44px; max-height: 120px; resize: vertical; background: #0f1630; color: #e6e9f5; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+    #ai-assistant-send { padding: 10px 14px; background: linear-gradient(90deg,#6366f1,#22d3ee); color: white; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    #ai-assistant-send[disabled] { opacity: 0.6; cursor: not-allowed; }
+    body { margin-left: 380px; max-width: unset; }
+    @media (max-width: 480px) { body { margin-left: 0; } #ai-assistant-container { width: 100vw; } }
+  </style>
+</head>
+<body>
+  <div id="ai-assistant-container" aria-live="polite" aria-label="Multilingual AI Assistant">
+    <div id="ai-assistant-header">
+      <div id="ai-assistant-title">AI Assistant</div>
+      <select id="ai-assistant-lang" aria-label="Language">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="fr">French</option>
+        <option value="de">German</option>
+        <option value="mr">Marathi</option>
+      </select>
+    </div>
+    <div id="ai-assistant-history"></div>
+    <div id="ai-assistant-input">
+      <textarea id="ai-assistant-text" placeholder="Type your message..." aria-label="Type your message"></textarea>
+      <button id="ai-assistant-send">Send</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const historyEl = document.getElementById('ai-assistant-history');
+      const textEl = document.getElementById('ai-assistant-text');
+      const sendEl = document.getElementById('ai-assistant-send');
+      const langEl = document.getElementById('ai-assistant-lang');
+
+      function appendMessage(content, type) {
+        const div = document.createElement('div');
+        div.className = type === 'user' ? 'user-msg' : 'ai-msg';
+        div.textContent = content;
+        historyEl.appendChild(div);
+        historyEl.scrollTop = historyEl.scrollHeight;
+      }
+
+      async function sendMessage() {
+        const message = textEl.value.trim();
+        if (!message) return;
+        const language = langEl.value;
+        appendMessage(message, 'user');
+        textEl.value = '';
+        sendEl.disabled = true;
+        try {
+          const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message, language })
+          });
+          if (!res.ok) {
+            const errText = await res.text();
+            throw new Error(errText || 'Request failed');
+          }
+          const data = await res.json();
+          appendMessage(data.reply || 'No response', 'ai');
+        } catch (err) {
+          appendMessage('Error: ' + (err && err.message ? err.message : 'Request failed'), 'ai');
+        } finally {
+          sendEl.disabled = false;
+        }
+      }
+
+      sendEl.addEventListener('click', sendMessage);
+      textEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
+

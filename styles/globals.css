@@ -7,22 +7,53 @@
 
 @import './variables.css';
 
-/* Enhanced global styles with modern effects */
+/* Import modern fonts for tourist-friendly design */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+
+/* Enhanced global styles with tourist-friendly themes */
+:root {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Enhanced focus states with tourist-friendly colors */
 :focus-visible {
-  outline: 2px solid var(--neon-blue);
+  outline: 2px solid var(--color-accent-blue);
   outline-offset: var(--ring-offset);
-  box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.3), 0 0 40px rgba(14, 165, 233, 0.2);
 }
 
 html {
-  color-scheme: light dark;
+  color-scheme: light;
   scroll-behavior: smooth;
+  background: var(--color-background);
 }
 
 body {
-  background: linear-gradient(135deg, #0b132b 0%, #1e1b4b 50%, #312e81 100%);
+  background: var(--color-background);
   color: var(--color-text);
   overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* Typography scale - Modern and tourist-friendly */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h4 { font-size: clamp(1.25rem, 2.5vw, 1.5rem); }
+
+p {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
 }
 
 .visually-hidden {
@@ -33,7 +64,7 @@ body {
   white-space: nowrap;
 }
 
-/* Glassmorphism utility classes */
+/* Enhanced glassmorphism utility classes */
 .glass {
   background: var(--glass-bg);
   backdrop-filter: blur(20px);
@@ -43,40 +74,60 @@ body {
 }
 
 .glass-strong {
-  background: rgba(15, 23, 42, 0.8);
+  background: var(--glass-strong);
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--glass-strong-border);
+  box-shadow: var(--glass-strong-shadow);
 }
 
-/* Floating animation */
+.glass-elevated {
+  background: var(--glass-elevated);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid var(--glass-elevated-border);
+  box-shadow: var(--glass-elevated-shadow);
+}
+
+/* Floating animation - Enhanced */
 @keyframes float {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33% { transform: translateY(-10px) rotate(1deg); }
-  66% { transform: translateY(5px) rotate(-1deg); }
+  33% { transform: translateY(-12px) rotate(1deg); }
+  66% { transform: translateY(6px) rotate(-1deg); }
 }
 
 .float {
   animation: float 6s ease-in-out infinite;
 }
 
-/* Glow effects */
-.glow-blue {
-  box-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue), 0 0 60px var(--neon-blue);
+/* Enhanced glow effects with color variants */
+.glow-primary {
+  box-shadow: 0 0 20px var(--color-primary), 0 0 40px var(--color-primary);
 }
 
-.glow-purple {
-  box-shadow: 0 0 20px var(--neon-purple), 0 0 40px var(--neon-purple);
+.glow-secondary {
+  box-shadow: 0 0 20px var(--color-secondary), 0 0 40px var(--color-secondary);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px var(--color-accent-blue), 0 0 40px var(--color-accent-blue);
+}
+
+.glow-green {
+  box-shadow: 0 0 20px var(--color-accent-green), 0 0 40px var(--color-accent-green);
+}
+
+.glow-orange {
+  box-shadow: 0 0 20px var(--color-accent-orange), 0 0 40px var(--color-accent-orange);
 }
 
 .glow-hover:hover {
-  box-shadow: 0 0 30px rgba(0, 245, 255, 0.6), 0 0 60px rgba(0, 245, 255, 0.4);
+  box-shadow: 0 0 30px rgba(14, 165, 233, 0.4), 0 0 60px rgba(14, 165, 233, 0.2);
   transform: translateY(-2px);
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Gradient text animation */
+/* Enhanced gradient text animation */
 @keyframes gradient-shift {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -84,7 +135,7 @@ body {
 }
 
 .gradient-text {
-  background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple), var(--neon-pink), var(--neon-green));
+  background: var(--gradient-primary);
   background-size: 400% 400%;
   animation: gradient-shift 4s ease infinite;
   -webkit-background-clip: text;
@@ -92,7 +143,16 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-/* Particle background */
+.gradient-text-primary {
+  background: linear-gradient(45deg, var(--color-primary), var(--color-primary-light));
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Enhanced particle background */
 .particles {
   position: fixed;
   top: 0;
@@ -107,7 +167,7 @@ body {
   position: absolute;
   width: 4px;
   height: 4px;
-  background: var(--neon-blue);
+  background: var(--color-accent-blue);
   border-radius: 50%;
   opacity: 0.6;
   animation: particle-float 8s linear infinite;
@@ -128,6 +188,136 @@ body {
     transform: translateY(-10vh) rotate(360deg);
     opacity: 0;
   }
+}
+
+/* Enhanced button styles - Tourist-friendly */
+.btn-primary {
+  @apply bg-gradient-to-r from-blue-500 to-green-500 text-white font-semibold px-6 py-3 rounded-2xl;
+  @apply hover:from-blue-600 hover:to-green-600 transition-all duration-300;
+  @apply focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2;
+  @apply shadow-lg hover:shadow-xl transform hover:scale-105 hover:-translate-y-1;
+  @apply border-0 font-medium;
+}
+
+.btn-secondary {
+  @apply bg-transparent border-2 border-blue-500 text-blue-600 font-medium px-6 py-3 rounded-2xl;
+  @apply hover:bg-blue-500 hover:text-white hover:border-blue-600 transition-all duration-300;
+  @apply focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2;
+  @apply shadow-md hover:shadow-lg transform hover:scale-105;
+}
+
+.btn-ghost {
+  @apply bg-transparent text-blue-600 font-medium px-4 py-2 rounded-xl;
+  @apply hover:bg-blue-50 hover:text-blue-700 transition-all duration-200;
+  @apply focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2;
+  @apply hover:underline decoration-blue-400 decoration-2 underline-offset-4;
+}
+
+.btn-travel {
+  @apply bg-gradient-to-r from-orange-500 to-yellow-500 text-white font-semibold px-6 py-3 rounded-2xl;
+  @apply hover:from-orange-600 hover:to-yellow-600 transition-all duration-300;
+  @apply focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2;
+  @apply shadow-lg hover:shadow-xl transform hover:scale-105 hover:-translate-y-1;
+  @apply border-0 font-medium;
+}
+
+/* Enhanced card styles - Tourist-friendly */
+.card {
+  @apply bg-white border border-gray-200 rounded-2xl p-6;
+  @apply shadow-lg hover:shadow-xl transition-all duration-300;
+  @apply hover:border-blue-200 hover:bg-blue-50/30;
+  @apply transform hover:-translate-y-1;
+}
+
+.card-elevated {
+  @apply bg-white border border-gray-200 rounded-2xl p-6;
+  @apply shadow-xl hover:shadow-2xl transition-all duration-300;
+  @apply hover:border-blue-300 hover:bg-blue-50/50;
+  @apply transform hover:-translate-y-2;
+}
+
+.card-travel {
+  @apply bg-amber-50 border border-amber-200 rounded-2xl p-6;
+  @apply shadow-lg hover:shadow-xl transition-all duration-300;
+  @apply hover:border-orange-300 hover:bg-orange-50/50;
+  @apply transform hover:-translate-y-1;
+}
+
+/* Enhanced form styles - Tourist-friendly */
+.form-input {
+  @apply bg-white border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-900;
+  @apply placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-400;
+  @apply focus:border-blue-400 transition-all duration-200;
+  @apply shadow-sm focus:shadow-md;
+}
+
+.form-input:focus {
+  @apply bg-blue-50/30 border-blue-400;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-input-travel {
+  @apply bg-amber-50 border-2 border-amber-200 rounded-xl px-4 py-3 text-amber-900;
+  @apply placeholder-amber-600 focus:outline-none focus:ring-2 focus:ring-orange-400;
+  @apply focus:border-orange-400 transition-all duration-200;
+  @apply shadow-sm focus:shadow-md;
+}
+
+.form-input-travel:focus {
+  @apply bg-orange-50/50 border-orange-400;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+}
+
+/* Enhanced link styles */
+.link-primary {
+  @apply text-blue-600 hover:text-blue-700 transition-colors duration-200;
+  @apply hover:underline decoration-blue-400 decoration-2 underline-offset-4;
+}
+
+.link-travel {
+  @apply text-orange-600 hover:text-orange-700 transition-colors duration-200;
+  @apply hover:underline decoration-orange-400 decoration-2 underline-offset-4;
+}
+
+/* Utility classes for spacing */
+.space-y-8 > * + * {
+  margin-top: var(--spacing-xl);
+}
+
+.space-y-6 > * + * {
+  margin-top: var(--spacing-lg);
+}
+
+.space-y-4 > * + * {
+  margin-top: var(--spacing-md);
+}
+
+.space-y-2 > * + * {
+  margin-top: var(--spacing-sm);
+}
+
+/* Theme-specific background patterns */
+.bg-pattern-light {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+}
+
+.bg-pattern-travel {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(217, 119, 6, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(16,5. Tourist Health Emergency Prediction
+
+Using weather, location, and profile (age, health conditions), system can predict risks like dehydration, altitude sickness, or heat stroke.
+
+Sends preventive alerts (e.g., “Carry extra water, high heat index at 2 PM”).
+👉 Adds proactive health safety. 185, 129, 0.1) 0%, transparent 50%);
+}
+
+.bg-pattern-futuristic {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
 }
 
 

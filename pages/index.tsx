@@ -6,15 +6,19 @@ import Footer from '@/components/Footer'
 import Sidebar from '@/components/Sidebar'
 import Header from '@/components/Header'
 import FloatingParticles from '@/components/FloatingParticles'
+import ThemeSwitcher from '@/components/ThemeSwitcher'
 import DigitalIDPage from '@/components/digital-ids/DigitalIDPage'
 import VerifyIDPage from '@/components/digital-ids/VerifyIDPage'
 import SafeBookingEscrow from '@/components/digital-ids/SafeBookingEscrow'
 import SolanaEmergencyAlertDashboard from '@/components/digital-ids/SolanaEmergencyAlertDashboard'
 import PlacesNearMe from '@/components/digital-ids/PlacesNearMe'
 import WalletContextProvider from '@/components/digital-ids/WalletProvider'
+import Chatbot from '@/components/Chatbot'
+import MultilingualAI from '@/components/MultilingualAI'
+import EmergencyMeshSOS from '@/components/EmergencyMeshSOS'
 
 export default function HomePage() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'digital-ids' | 'verify-id' | 'safe-booking' | 'emergency-alerts' | 'places-near-me'>('home')
+  const [currentPage, setCurrentPage] = useState<'home' | 'digital-ids' | 'verify-id' | 'safe-booking' | 'emergency-alerts' | 'places-near-me' | 'emergency-mesh'>('home')
   
   // Memoize handlers to prevent unnecessary re-renders
   const notify = useCallback((message: string) => () => {
@@ -40,6 +44,10 @@ export default function HomePage() {
 
   const handlePlacesNearMeClick = useCallback(() => {
     setCurrentPage('places-near-me')
+  }, [])
+
+  const handleEmergencyMeshClick = useCallback(() => {
+    setCurrentPage('emergency-mesh')
   }, [])
 
   const handleNavigateHome = useCallback(() => {
@@ -101,6 +109,17 @@ export default function HomePage() {
       onPrimary: handlePlacesNearMeClick,
       onSecondary: notify('Learn more: Places Near Me'),
       imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=800&auto=format&fit=crop',
+    },
+    {
+      id: 'emergency-mesh',
+      title: 'Emergency Mesh SOS',
+      description: 'Peer-to-peer emergency communication system using WebRTC and Bluetooth for offline SOS relay.',
+      ctaLabel: 'Open Mesh',
+      ariaLabel: 'Open emergency mesh SOS',
+      icon: '🛰️',
+      onPrimary: handleEmergencyMeshClick,
+      onSecondary: notify('Learn more: Emergency Mesh SOS'),
+      imageUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?q=80&w=800&auto=format&fit=crop',
     },
     {
       id: 'privacy-controls',
@@ -215,22 +234,25 @@ export default function HomePage() {
       </Head>
 
       <div className="min-h-screen relative overflow-hidden">
-        {/* Enhanced background with multiple gradient layers */}
-        <div key="bg-gradient-1" className="fixed inset-0 bg-gradient-to-br from-slate-950 via-indigo-950 to-purple-950"></div>
-        <div key="bg-gradient-2" className="fixed inset-0 bg-gradient-to-tl from-cyan-950/30 via-transparent to-purple-950/30"></div>
+        {/* Theme switcher */}
+        <ThemeSwitcher />
+        
+        {/* Enhanced background with theme-appropriate patterns */}
+        <div key="bg-pattern" className="fixed inset-0 bg-pattern-light"></div>
         
         {/* Floating particles background */}
         <FloatingParticles key="particles" />
         
-        {/* Animated gradient orbs */}
+        {/* Animated gradient orbs - Theme-appropriate */}
         <div key="gradient-orbs" aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
-          <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-pink-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '4s' }}></div>
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+          <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-green-500/10 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: '2s' }}></div>
+          <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-blue-400/5 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: '4s' }}></div>
+          <div className="absolute top-1/4 right-1/3 w-48 h-48 bg-green-400/8 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: '6s' }}></div>
         </div>
         
         <WalletContextProvider key="wallet-provider">
-          <div key="main-content" className="relative z-10 text-white">
+          <div key="main-content" className="relative z-10 text-text">
             <Sidebar 
               key="sidebar"
               solutions={solutions.map(({ id, title, icon }: Solution) => ({ 
@@ -241,7 +263,8 @@ export default function HomePage() {
                          id === 'verify-id' ? handleVerifyIDClick :
                          id === 'safe-booking' ? handleSafeBookingClick :
                          id === 'emergency-alerts' ? handleEmergencyAlertsClick :
-                         id === 'places-near-me' ? handlePlacesNearMeClick : undefined
+                         id === 'places-near-me' ? handlePlacesNearMeClick :
+                         id === 'emergency-mesh' ? handleEmergencyMeshClick : undefined
               }))} 
               currentPage={currentPage}
               onNavigateHome={handleNavigateHome}
@@ -264,8 +287,16 @@ export default function HomePage() {
                 <SolanaEmergencyAlertDashboard key="emergency-alerts" />
               ) : currentPage === 'places-near-me' ? (
                 <PlacesNearMe key="places-near-me" />
+              ) : currentPage === 'emergency-mesh' ? (
+                <EmergencyMeshSOS key="emergency-mesh" onClose={handleNavigateHome} />
               ) : null}
             </main>
+
+            {/* AI Chatbot Assistant - Right Corner */}
+            <Chatbot />
+            
+            {/* Multilingual AI Assistant - Left Corner */}
+            <MultilingualAI />
           </div>
         </WalletContextProvider>
       </div>
@@ -280,6 +311,7 @@ function shortLabel(title: string): string {
     'Safe Booking Escrow': 'Safe Booking',
     'Emergency Alert System': 'Emergency Alerts',
     'Places Near Me': 'Places Near Me',
+    'Emergency Mesh SOS': 'Mesh SOS',
     'Privacy Controls & Consent': 'Privacy',
     'AI Geo-Fencing & Alerts': 'Geo-fence',
     'Instant SOS & Auto E-FIR': 'SOS',

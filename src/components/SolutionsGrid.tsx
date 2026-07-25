@@ -67,7 +67,7 @@ export default function SolutionsGrid({ solutions }: SolutionsGridProps) {
         <h2 className="text-4xl sm:text-5xl font-extrabold gradient-text mb-4">
           Explore Solutions
         </h2>
-        <p className="text-xl text-white/80 max-w-2xl mx-auto">
+        <p className="text-xl text-text-secondary max-w-2xl mx-auto">
           Experience the future of tourist safety with our innovative, privacy-first solutions.
         </p>
       </motion.div>
@@ -92,10 +92,10 @@ export default function SolutionsGrid({ solutions }: SolutionsGridProps) {
             >
               <div className={`h-full rounded-2xl p-[1px] bg-gradient-to-br ${gradients[index % gradients.length]} relative overflow-hidden`}>
                 {/* Animated background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 via-purple-500/20 to-pink-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-green-500/20 to-blue-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"></div>
                 
-                <article className="relative h-full rounded-[15px] glass-strong p-6 overflow-hidden">
-                  {/* Floating icon */}
+                <article className="relative h-full rounded-[15px] glass-elevated p-6 overflow-hidden">
+                  {/* Floating icon - Enhanced */}
                   <motion.div 
                     className="absolute -top-2 -right-2 w-16 h-16 bg-gradient-to-br from-white/10 to-white/5 rounded-full flex items-center justify-center backdrop-blur-sm"
                     animate={hoveredCard === s.id ? { scale: 1.1, rotate: 360 } : { scale: 1, rotate: 0 }}
@@ -115,9 +115,9 @@ export default function SolutionsGrid({ solutions }: SolutionsGridProps) {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                     
-                    {/* Animated overlay */}
+                    {/* Animated overlay - Enhanced */}
                     <motion.div 
-                      className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-purple-500/20"
+                      className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-green-500/20"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: hoveredCard === s.id ? 1 : 0 }}
                       transition={{ duration: 0.3 }}
@@ -126,12 +126,12 @@ export default function SolutionsGrid({ solutions }: SolutionsGridProps) {
 
                   <div className="space-y-4">
                     <div>
-                      <h3 className="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors duration-300">
-                        <a href={`#${s.id}`} className="hover:underline decoration-cyan-400/70 underline-offset-4">
+                      <h3 className="text-xl font-bold text-text group-hover:text-blue-600 transition-colors duration-300">
+                        <a href={`#${s.id}`} className="hover:underline decoration-blue-400/70 underline-offset-4">
                           {s.title}
                         </a>
                       </h3>
-                      <p className="text-white/70 mt-2 leading-relaxed">{s.description}</p>
+                      <p className="text-text-secondary mt-2 leading-relaxed">{s.description}</p>
                     </div>
 
                     <div className="flex items-center gap-3 pt-2">
@@ -140,7 +140,7 @@ export default function SolutionsGrid({ solutions }: SolutionsGridProps) {
                         onClick={s.onPrimary}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        className="flex-1 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 px-4 py-3 text-sm font-bold text-white shadow-lg hover:shadow-cyan-500/25 transition-all duration-300"
+                        className="flex-1 rounded-xl bg-gradient-to-r from-blue-500 to-green-600 px-4 py-3 text-sm font-bold text-white shadow-lg hover:shadow-blue-500/25 transition-all duration-300"
                         aria-label={s.ariaLabel}
                       >
                         {s.ctaLabel}
@@ -149,7 +149,7 @@ export default function SolutionsGrid({ solutions }: SolutionsGridProps) {
                         type="button"
                         onClick={s.onSecondary}
                         whileHover={{ scale: 1.05 }}
-                        className="px-4 py-3 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors duration-200"
+                        className="px-4 py-3 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors duration-200"
                         aria-label={`Learn more about ${s.title}`}
                       >
                         Learn →
@@ -157,11 +157,11 @@ export default function SolutionsGrid({ solutions }: SolutionsGridProps) {
                     </div>
                   </div>
 
-                  {/* Glow effect */}
+                  {/* Glow effect - Enhanced */}
                   <motion.div
                     className="absolute inset-0 rounded-[15px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                     style={{
-                      background: 'linear-gradient(45deg, transparent 30%, rgba(0, 245, 255, 0.1) 50%, transparent 70%)',
+                      background: 'linear-gradient(45deg, transparent 30%, rgba(59, 130, 246, 0.1) 50%, transparent 70%)',
                       backgroundSize: '200% 200%',
                     }}
                     animate={{
